@@ -5,7 +5,7 @@
   role="dialog"
   aria-labelledby="exampleModalLabel"
   aria-hidden="true"
->
+  >
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
@@ -16,7 +16,7 @@
           class="close"
           data-dismiss="modal"
           aria-label="Close"
-        >
+          >
           <span aria-hidden="true">x</span>
         </button>
       </div>
@@ -29,10 +29,14 @@
             class="form-control"
             placeholder="Title"
             [ngClass]="{ 'is-invalid': submitted && controls['title'].errors }"
-          />
-          <div * ngIf="submitted && f.title.errors" class="invalid-feedback">
-            <div * ngIf="f.title.errors.required">Title is required</div>
-          </div>
+            />
+          @if (submitted && controls['title'].errors) {
+            <div class="invalid-feedback">
+              @if (controls['title'].errors['required']) {
+                <div>Title is required</div>
+              }
+            </div>
+          }
 
           <div class="form-group">
             <label for="text" class="sr-only">Text</label>
@@ -41,16 +45,19 @@
               class="form-control"
               placeholder="Text"
               [ngClass]="{ 'is-invalid': submitted && controls['text'].errors }"
-            >
+              >
             </textarea>
-            <div
-              *ngIf="submitted && controls['text'].errors"
-              class="invalid-feedback"
-            >
-              <div *ngIf="controls['text'].errors['required']">
-                Text is required
+            @if (submitted && controls['text'].errors) {
+              <div
+                class="invalid-feedback"
+                >
+                @if (controls['text'].errors['required']) {
+                  <div>
+                    Text is required
+                  </div>
+                }
               </div>
-            </div>
+            }
           </div>
 
           <button class="btn btn-primary">Add</button>

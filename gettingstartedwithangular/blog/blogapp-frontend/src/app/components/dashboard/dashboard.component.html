@@ -5,7 +5,7 @@
     type="text"
     placeholder="Search"
     aria-label="Search"
-  />
+    />
   <ul class="navbar-nav px-3">
     <li class="nav-item text-nowrap">
       <button class="btn btn-outline-primary" (click)="logout()">Logout</button>
@@ -41,7 +41,7 @@
     <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
       <div
         class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
-      >
+        >
         <h1 class="h2">Dashboard</h1>
         <div class="btn-toolbar mb-2 mb-md-0">
           <div class="btn-group mr-2">
@@ -52,7 +52,7 @@
               class="btn btn-sm btn-outline-secondary"
               data-toggle="modal"
               data-target="#exampleModal"
-            >
+              >
               Add Post
             </button>
             <button
@@ -62,7 +62,7 @@
               class="btn btn-sm btn-outline-secondary"
               data-toggle="modal"
               data-target="#exampleModal"
-            >
+              >
               Edit Post
             </button>
             <button
@@ -72,7 +72,7 @@
               class="btn btn-sm btn-outline-secondary"
               data-toggle="modal"
               data-target="#deleteModal"
-            >
+              >
               Delete Post
             </button>
           </div>
@@ -80,9 +80,11 @@
       </div>
 
       <h2 class="border-bottom text-center">My Posts</h2>
-      <div *ngFor="let post of posts">
-        <app-post [post]="post" [read]="false" [admin]="true"></app-post>
-      </div>
+      @for (post of posts; track post) {
+        <div>
+          <app-post [post]="post" [read]="false" [admin]="true"></app-post>
+        </div>
+      }
     </main>
     <app-add-post></app-add-post>
     <div
@@ -92,7 +94,7 @@
       role="dialog"
       aria-labelledby="exampleModalLabel"
       aria-hidden="true"
-    >
+      >
       <div class="modal-dialog" role="document">
         <div class="modal-content">
           <div class="modal-header">
@@ -102,7 +104,7 @@
               class="close"
               data-dismiss="modal"
               aria-label="Close"
-            >
+              >
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
@@ -115,7 +117,7 @@
               #cancelBtn
               class="btn btn-secondary"
               data-dismiss="modal"
-            >
+              >
               Cancel
             </button>
             <button type="button" (click)="delete()" class="btn btn-danger">
