@@ -3,26 +3,32 @@
     <div class="form-group">
       <label for="first_name">First Name:</label>
       <input type="text" formControlName="first_name" class="form-control" />
-      <div
-        *ngIf="submitted && userForm.controls['first_name'].errors"
-        class="error"
-      >
-        <div *ngIf="userForm.controls['first_name'].errors">
-          Your first name is required
+      @if (submitted && userForm.controls['first_name'].errors) {
+        <div
+          class="error"
+          >
+          @if (userForm.controls['first_name'].errors) {
+            <div>
+              Your first name is required
+            </div>
+          }
         </div>
-      </div>
+      }
     </div>
     <div class="form-group">
       <label for="last_name">Last Name:</label>
       <input type="text" formControlName="last_name" class="form-control" />
-      <div
-        *ngIf="submitted && userForm.controls['last_name'].errors"
-        class="error"
-      >
-        <div *ngIf="userForm.controls['last_name'].errors['required']">
-          Your last name is required
+      @if (submitted && userForm.controls['last_name'].errors) {
+        <div
+          class="error"
+          >
+          @if (userForm.controls['last_name'].errors['required']) {
+            <div>
+              Your last name is required
+            </div>
+          }
         </div>
-      </div>
+      }
     </div>
     <button type="submit" class="btn btn-primary">Save</button>
   </form>
