@@ -4,9 +4,9 @@
       <div class="row">
         <div class="col-4" style="text-align: center">
           <img
-            [src]="profile?.picture"
+            [src]="$safeNavigationMigration(profile?.picture)"
             class="card-img-top img-thumb"
-            [alt]="profile?.nickname"
+            [alt]="$safeNavigationMigration(profile?.nickname)"
           />
           <h3>{{ profile?.nickname }}</h3>
         </div>

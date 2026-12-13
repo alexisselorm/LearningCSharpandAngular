@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   standalone: false,
   selector: 'app-private',
   templateUrl: './private.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./private.component.css'],
 })
 export class PrivateComponent implements OnInit {
