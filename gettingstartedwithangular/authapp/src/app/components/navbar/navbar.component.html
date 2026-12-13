@@ -8,7 +8,7 @@
     aria-controls="navbarText"
     aria-expanded="false"
     aria-label="Toggle navigation"
-  >
+    >
     <span class="navbar-toggler-icon"> </span>
   </button>
   <div class="collapse navbar-collapse" id="navbarText">
@@ -21,29 +21,32 @@
       <li class="nav-item" routerLinkActive="Active">
         <a class="nav-link" [routerLink]="['/about']">About</a>
       </li>
-      <li
-        class="nav-item"
-        *ngIf="auth.isAuthenticated()"
-        routerLinkActive="Active"
-      >
-        <a class="nav-link" [routerLink]="['/private']">Private</a>
-      </li>
+      @if (auth.isAuthenticated()) {
+        <li
+          class="nav-item"
+          routerLinkActive="Active"
+          >
+          <a class="nav-link" [routerLink]="['/private']">Private</a>
+        </li>
+      }
     </ul>
     <span class="navbar-text">
-      <button
-        class="btn btn-primary btn-margin"
-        *ngIf="!auth.isAuthenticated()"
-        (click)="login()"
-      >
-        Login
-      </button>
-      <button
-        class="btn btn-primary btn-margin"
-        *ngIf="auth.isAuthenticated()"
-        (click)="logout()"
-      >
-        Log Out
-      </button>
+      @if (!auth.isAuthenticated()) {
+        <button
+          class="btn btn-primary btn-margin"
+          (click)="login()"
+          >
+          Login
+        </button>
+      }
+      @if (auth.isAuthenticated()) {
+        <button
+          class="btn btn-primary btn-margin"
+          (click)="logout()"
+          >
+          Log Out
+        </button>
+      }
     </span>
   </div>
 </nav>
