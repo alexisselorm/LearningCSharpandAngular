@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Post } from 'src/app/models/post.model';
@@ -9,6 +9,7 @@ import { CommonService } from 'src/app/services/common.service';
   standalone: false,
   selector: 'app-add-post',
   templateUrl: './add-post.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./add-post.component.css'],
 })
 export class AddPostComponent {
