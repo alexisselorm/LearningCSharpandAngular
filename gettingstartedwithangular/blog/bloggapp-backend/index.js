@@ -87,7 +87,7 @@ app.put('/api/post/updatePost',async(req,res)=>{
 })
 
 app.post('/api/post/deletePost',async(req,res)=>{
-  let deletedPost = await Post.findByIdAndDelete({_id: req.body.id})
+  let deletedPost = await Post.findByIdAndDelete(req.body.id)
   console.log(deletedPost);
   return res.status(200).json({
       status: "success",
