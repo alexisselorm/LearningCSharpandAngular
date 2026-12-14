@@ -14,6 +14,7 @@ describe('PostComponent', () => {
 
     fixture = TestBed.createComponent(PostComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('post', { title: 'Test post', text: 'Hello' });
     fixture.detectChanges();
   });
 
