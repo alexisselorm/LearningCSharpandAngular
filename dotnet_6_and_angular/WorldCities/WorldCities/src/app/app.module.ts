@@ -26,7 +26,7 @@ import {
 //APOLLO - GRAPHQL
 import { APOLLO_OPTIONS } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
-import { InMemoryCache } from '@apollo/client/core';
+import { InMemoryCache } from '@apollo/client';
 
 @NgModule({
   declarations: [
@@ -63,9 +63,7 @@ import { InMemoryCache } from '@apollo/client/core';
       provide: APOLLO_OPTIONS,
       useFactory: (httpLink: HttpLink) => {
         return {
-          cache: new InMemoryCache({
-            addTypename: false,
-          }),
+          cache: new InMemoryCache(),
           link: httpLink.create({
             uri: environment.baseUrl + 'api/graphql/',
           }),
