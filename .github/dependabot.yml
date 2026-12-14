@@ -29,6 +29,11 @@ updates:
       npm-minor-and-patch:
         patterns: ["*"]
         update-types: [minor, patch]
+      # Majors break things differently per package: one PR per package, covering every app.
+      npm-major:
+        patterns: ["*"]
+        update-types: [major]
+        group-by: dependency-name
 
   - package-ecosystem: nuget
     directories:
