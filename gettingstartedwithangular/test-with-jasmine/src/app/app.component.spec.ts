@@ -1,15 +1,21 @@
+import { Component, Input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { By } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
+
+@Component({ selector: 'ckeditor', template: '', standalone: false })
+class CkeditorStubComponent {
+  @Input() editor: unknown;
+  @Input() config: unknown;
+  @Input() data: unknown;
+}
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule
-      ],
       declarations: [
-        AppComponent
+        AppComponent,
+        CkeditorStubComponent
       ],
     }).compileComponents();
   });
@@ -26,10 +32,11 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('test-with-jasmine');
   });
 
-  it('should render title', () => {
+  it('should render the editor with the component config', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('test-with-jasmine app is running!');
+    const stub = fixture.debugElement.query(By.directive(CkeditorStubComponent)).componentInstance;
+    expect(stub.editor).toBe(fixture.componentInstance.Editor);
+    expect(stub.config).toBe(fixture.componentInstance.config);
   });
 });
