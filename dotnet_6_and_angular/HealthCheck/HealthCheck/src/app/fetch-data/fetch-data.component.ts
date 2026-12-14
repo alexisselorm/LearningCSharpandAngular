@@ -1,11 +1,12 @@
 import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { environment } from '../../environments/environment.prod';
 
 @Component({
   standalone: false,
   selector: 'app-fetch-data',
   templateUrl: './fetch-data.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./fetch-data.component.css'],
 })
 export class FetchDataComponent {

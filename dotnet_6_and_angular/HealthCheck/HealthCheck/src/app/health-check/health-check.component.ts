@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { environment } from '../../environments/environment.prod';
 import { HealthCheckService, Result } from './health-check.service';
 import { Observable } from 'rxjs';
@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
   standalone: false,
   selector: 'app-health-check',
   templateUrl: './health-check.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./health-check.component.css'],
 })
 export class HealthCheckComponent implements OnInit {
