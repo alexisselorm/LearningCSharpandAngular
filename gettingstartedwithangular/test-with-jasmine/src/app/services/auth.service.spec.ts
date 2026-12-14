@@ -14,7 +14,7 @@ describe('AuthService', () => {
     expect(service).toBeTruthy();
   });
   it('should authenticate the user', () => {
-    const service: AuthService = TestBed.get(AuthService);
+    const service: AuthService = TestBed.inject(AuthService);
     localStorage.setItem('currentUser', 'admin');
     expect(service.isAuthenticated()).toBeTruthy();
   });
