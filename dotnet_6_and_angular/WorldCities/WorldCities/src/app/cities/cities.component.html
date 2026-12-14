@@ -2,17 +2,20 @@
 
 <p>Here's a list of cities: Feel free to play with it.</p>
 
-<p *ngIf="!cities"><em>Loading...</em></p>
+@if (!cities) {
+  <p><em>Loading...</em></p>
+}
 
-<button
-  mat-flat-button
-  color="primary"
-  class="btn-add"
-  *ngIf="cities"
-  [routerLink]="['/city']"
->
-  Add a new City
-</button>
+@if (cities) {
+  <button
+    mat-flat-button
+    color="primary"
+    class="btn-add"
+    [routerLink]="['/city']"
+    >
+    Add a new City
+  </button>
+}
 
 <mat-form-field [hidden]="!cities">
   <input
@@ -20,7 +23,7 @@
     #filter
     (keyup)="onFilterTextChanged(filter.value)"
     placeholder="Filter by name (or part of it)..."
-  />
+    />
 </mat-form-field>
 
 <table
@@ -32,7 +35,7 @@
   (matSortChange)="getData()"
   [matSortActive]="defaultSortColumn"
   [matSortDirection]="defaultSortOrder"
->
+  >
   <!--Id Column-->
   <ng-container matColumnDef="id">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>

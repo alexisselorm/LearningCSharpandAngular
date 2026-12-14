@@ -2,9 +2,11 @@
   <h1>Login</h1>
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
     <p>
-      <mat-error *ngIf="loginResult && !loginResult.success">
-        <strong>ERROR</strong>: {{ loginResult.message }}
-      </mat-error>
+      @if (loginResult && !loginResult.success) {
+        <mat-error>
+          <strong>ERROR</strong>: {{ loginResult.message }}
+        </mat-error>
+      }
     </p>
     <!--EMAIL-->
     <mat-form-field>
@@ -14,10 +16,12 @@
         formControlName="email"
         required
         placeholder="Insert email"
-      />
-      <mat-error *ngFor="let error of getErrors(form.get('email')!, 'Email')">{{
-        error
-      }}</mat-error>
+        />
+      @for (error of getErrors(form.get('email')!, 'Email'); track error) {
+        <mat-error>{{
+          error
+        }}</mat-error>
+      }
     </mat-form-field>
 
     <!--PASSWORD-->
@@ -30,18 +34,19 @@
         formControlName="password"
         required
         placeholder="Insert password"
-      />
-      <mat-error
-        *ngFor="let error of getErrors(form.get('password')!, 'Password')"
-        >{{ error }}</mat-error
-      >
-    </mat-form-field>
+        />
+      @for (error of getErrors(form.get('password')!, 'Password'); track error) {
+        <mat-error
+          >{{ error }}</mat-error
+          >
+        }
+      </mat-form-field>
 
-    <div>
-      <button mat-flat-button type="submit" color="primary">Login</button>
-      <button mat-flat-button color="secondary" [routerLink]="['/']">
-        Cancel
-      </button>
-    </div>
-  </form>
-</div>
+      <div>
+        <button mat-flat-button type="submit" color="primary">Login</button>
+        <button mat-flat-button color="secondary" [routerLink]="['/']">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>

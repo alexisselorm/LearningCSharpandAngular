@@ -5,24 +5,27 @@
       mat-icon-button
       class="example-icon"
       aria-label="Example icon-button with menu icon"
-    >
+      >
       <mat-icon>home</mat-icon>
     </button>
     |
     <a mat-flat-button color="primary" [routerLink]="['/cities']">Cities</a>
     <a mat-flat-button color="primary" [routerLink]="['/countries']"
       >Countries</a
-    >
-    <span class="separator"></span>
-    <a
-      *ngIf="!isLoggedIn"
-      mat-flat-button
-      color="primary"
-      [routerLink]="['/login']"
-      >Login</a
-    >
-    <a *ngIf="isLoggedIn" mat-flat-button color="primary" (click)="onLogout()"
-      >Logout</a
-    >
-  </mat-toolbar>
-</header>
+      >
+      <span class="separator"></span>
+      @if (!isLoggedIn) {
+        <a
+          mat-flat-button
+          color="primary"
+          [routerLink]="['/login']"
+          >Login</a
+          >
+        }
+        @if (isLoggedIn) {
+          <a mat-flat-button color="primary" (click)="onLogout()"
+            >Logout</a
+            >
+          }
+        </mat-toolbar>
+      </header>

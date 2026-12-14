@@ -1,13 +1,17 @@
 <div class="city-edit">
   <h1>{{ title }}</h1>
-  <p *ngIf="this.id && !city"><em>Loading...</em></p>
+  @if (this.id && !city) {
+    <p><em>Loading...</em></p>
+  }
 
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
     <p>
-      <mat-error *ngIf="form.invalid && form.hasError('isDupeCity')"
-        ><strong>ERROR:</strong> A city with the same <i>name</i>, <i>lat</i>,
-        <i>lon</i> and <i>country</i> already exists.
-      </mat-error>
+      @if (form.invalid && form.hasError('isDupeCity')) {
+        <mat-error
+          ><strong>ERROR:</strong> A city with the same <i>name</i>, <i>lat</i>,
+          <i>lon</i> and <i>country</i> already exists.
+        </mat-error>
+      }
     </p>
 
     <!--Name-->
@@ -18,10 +22,12 @@
         formControlName="name"
         required
         placeholder="Type a name"
-      />
-      <mat-error *ngFor="let error of getErrors(form.get('name')!, 'Name')">{{
-        error
-      }}</mat-error>
+        />
+      @for (error of getErrors(form.get('name')!, 'Name'); track error) {
+        <mat-error>{{
+          error
+        }}</mat-error>
+      }
     </mat-form-field>
 
     <!--Lat-->
@@ -32,59 +38,68 @@
         formControlName="lat"
         required
         placeholder="Insert latitude"
-      />
-      <mat-error
-        *ngFor="
-          let error of getErrors(form.get('lat')!, 'Latitude', {
-            pattern:
-              'requires a positive or negative number with 0-4 decimals values'
+        />
+      @for (
+        error of getErrors(form.get('lat')!, 'Latitude', {
+        pattern:
+        'requires a positive or negative number with 0-4 decimals values'
+        })
+        ; track
+        error) {
+        <mat-error
+          >{{ error }}</mat-error
+          >
+        }
+      </mat-form-field>
+
+      <!--Lon-->
+      <mat-form-field>
+        <mat-label>Lon:</mat-label>
+        <input
+          matInput
+          formControlName="lon"
+          required
+          placeholder="Insert longitude"
+          />
+        @for (
+          error of getErrors(form.get('lon')!, 'Longitude', {
+          pattern:
+          'requires a positive or negative number with 0-4 decimals values'
           })
-        "
-        >{{ error }}</mat-error
-      >
-    </mat-form-field>
+          ; track
+          error) {
+          <mat-error
+            >{{ error }}</mat-error
+            >
+          }
+        </mat-form-field>
 
-    <!--Lon-->
-    <mat-form-field>
-      <mat-label>Lon:</mat-label>
-      <input
-        matInput
-        formControlName="lon"
-        required
-        placeholder="Insert longitude"
-      />
-      <mat-error
-        *ngFor="
-          let error of getErrors(form.get('lon')!, 'Longitude', {
-            pattern:
-              'requires a positive or negative number with 0-4 decimals values'
-          })
-        "
-        >{{ error }}</mat-error
-      >
-    </mat-form-field>
+        <!--Countries-->
+        @if (countries) {
+          <mat-form-field>
+            <mat-label>Select a country...</mat-label>
+            <mat-select id="countryId" formControlName="countryId">
+              @for (country of countries; track country) {
+                <mat-option [value]="country.id">
+                  {{ country.name }}
+                </mat-option>
+              }
+            </mat-select>
+            @for (error of getErrors(form.get('countryId')!, 'Country'); track error) {
+              <mat-error
+                >{{ error }}</mat-error
+                >
+              }
+            </mat-form-field>
+          }
 
-    <!--Countries-->
-    <mat-form-field *ngIf="countries">
-      <mat-label>Select a country...</mat-label>
-      <mat-select id="countryId" formControlName="countryId">
-        <mat-option *ngFor="let country of countries" [value]="country.id">
-          {{ country.name }}
-        </mat-option>
-      </mat-select>
-      <mat-error
-        *ngFor="let error of getErrors(form.get('countryId')!, 'Country')"
-        >{{ error }}</mat-error
-      >
-    </mat-form-field>
-
-    <div>
-      <button mat-flat-button color="primary" type="submit">
-        {{ id ? "Save" : "Create" }}
-      </button>
-      <button mat-flat-button color="secondary" [routerLink]="['/cities']">
-        Cancel
-      </button>
-    </div>
-  </form>
-</div>
+          <div>
+            <button mat-flat-button color="primary" type="submit">
+              {{ id ? "Save" : "Create" }}
+            </button>
+            <button mat-flat-button color="secondary" [routerLink]="['/cities']">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>

@@ -1,7 +1,9 @@
 <div class="country-edit">
   <h1>{{ title }}</h1>
 
-  <p *ngIf="id && !country"><em>Loading...</em></p>
+  @if (id && !country) {
+    <p><em>Loading...</em></p>
+  }
 
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
     <!--Name-->
@@ -12,68 +14,76 @@
         formControlName="name"
         required
         placeholder="Type a name"
-      />
-      <mat-error *ngIf="this.form.controls['name'].errors?.['required']"
-        >Name is required</mat-error
-      >
-      <mat-error *ngIf="this.form.controls['name'].errors?.['isDupeField']"
-        >Name already exists: Please choose another</mat-error
-      >
-    </mat-form-field>
+        />
+      @if (this.form.controls['name'].errors?.['required']) {
+        <mat-error
+          >Name is required</mat-error
+          >
+        }
+        @if (this.form.controls['name'].errors?.['isDupeField']) {
+          <mat-error
+            >Name already exists: Please choose another</mat-error
+            >
+          }
+        </mat-form-field>
 
-    <!--ISO2-->
-    <mat-form-field>
-      <mat-label>ISO 3166-1 ALPHA-2 Country code (2 letters)</mat-label>
-      <input
-        matInput
-        formControlName="iso2"
-        required
-        placeholder="Insert the country ISO2 code"
-      />
-      <mat-error
-        *ngFor="
-          let error of getErrors(
+        <!--ISO2-->
+        <mat-form-field>
+          <mat-label>ISO 3166-1 ALPHA-2 Country code (2 letters)</mat-label>
+          <input
+            matInput
+            formControlName="iso2"
+            required
+            placeholder="Insert the country ISO2 code"
+            />
+          @for (
+            error of getErrors(
             form.get('iso2')!,
             'ISO 3166-1 ALPHA 2 Country code',
             {
-              pattern: 'requires 3 letters'
-            }
+            pattern: 'requires 3 letters'
+          }
           )
-        "
-      >
-        {{ error }}
-      </mat-error>
-    </mat-form-field>
+          ; track
+          error) {
+          <mat-error
+            >
+            {{ error }}
+          </mat-error>
+        }
+      </mat-form-field>
 
-    <!--ISO3-->
-    <mat-form-field>
-      <mat-label>ISO 3166-1 ALPHA-3 Country code (3 letters)</mat-label>
-      <input
-        matInput
-        formControlName="iso3"
-        required
-        placeholder="Insert the country 3 code"
-      />
-      <mat-error
-        *ngFor="
-          let error of getErrors(
-            form.get('iso3')!,
-            'ISO 3116-1 ALPHA 3 Country code',
-            {
-              pattern: 'requires 3 letters'
-            }
-          )
-        "
-        >ISO3 already exists: Please choose another</mat-error
-      >
-    </mat-form-field>
-    <div>
-      <button mat-flat-button color="primary" type="submit">
-        {{ id ? "Save" : "Create" }}
-      </button>
-      <button mat-flat-button color="secondary" [routerLink]="['/countries']">
-        Cancel
-      </button>
-    </div>
-  </form>
-</div>
+      <!--ISO3-->
+      <mat-form-field>
+        <mat-label>ISO 3166-1 ALPHA-3 Country code (3 letters)</mat-label>
+        <input
+          matInput
+          formControlName="iso3"
+          required
+          placeholder="Insert the country 3 code"
+          />
+        @for (
+          error of getErrors(
+          form.get('iso3')!,
+          'ISO 3116-1 ALPHA 3 Country code',
+          {
+          pattern: 'requires 3 letters'
+        }
+        )
+        ; track
+        error) {
+        <mat-error
+          >ISO3 already exists: Please choose another</mat-error
+          >
+        }
+      </mat-form-field>
+      <div>
+        <button mat-flat-button color="primary" type="submit">
+          {{ id ? "Save" : "Create" }}
+        </button>
+        <button mat-flat-button color="secondary" [routerLink]="['/countries']">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
