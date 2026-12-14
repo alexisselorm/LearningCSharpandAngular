@@ -1,0 +1,40 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /gettingstartedwithangular/authapp
+      - /gettingstartedwithangular/blog/blogapp-frontend
+      - /gettingstartedwithangular/blog/bloggapp-backend
+      - /gettingstartedwithangular/rest
+      - /gettingstartedwithangular/test-with-jasmine
+      - /dotnet_6_and_angular/HealthCheck/HealthCheck
+      - /dotnet_6_and_angular/WorldCities/WorldCities
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 10
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      angular:
+        patterns:
+          - "@angular/*"
+          - "@angular-devkit/*"
+          - "@schematics/*"
+          - "zone.js"
+          - "typescript"
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: nuget
+    directories:
+      - /BuildingWebAPIsWithCSharp/MyBGList
+      - /dotnet_6_and_angular/HealthCheck/HealthCheckAPI
+      - /dotnet_6_and_angular/WorldCities/WorldCitiesAPI
+      - /dotnet_6_and_angular/WorldCities/WorldCitiesAPI.Tests
+    schedule:
+      interval: monthly
+    groups:
+      nuget-all:
+        patterns: ["*"]
