@@ -18,8 +18,8 @@
     "@angular/platform-browser": "^22.3.3",
     "@angular/platform-browser-dynamic": "^22.3.3",
     "@angular/router": "^22.3.3",
-    "@ckeditor/ckeditor5-angular": "^8.0.0",
-    "@ckeditor/ckeditor5-build-classic": "^44.0.0",
+    "@ckeditor/ckeditor5-angular": "^13.1.0",
+    "ckeditor5": "^49.2.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
