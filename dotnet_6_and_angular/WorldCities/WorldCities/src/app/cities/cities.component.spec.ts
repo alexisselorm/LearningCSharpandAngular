@@ -3,7 +3,7 @@ import { CitiesComponent } from './cities.component';
 import { MatPaginator } from '@angular/material/paginator';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AngularMaterialModule } from '../angular-material.module';
-import { RouterTestingModule } from '@angular/router/testing';
+import { RouterModule } from '@angular/router';
 import { CityService } from './city.service';
 import { of } from 'rxjs';
 import { ApiResult } from '../base.service';
@@ -59,7 +59,7 @@ describe('CitiesComponent', () => {
             imports: [
                 BrowserAnimationsModule,
                 AngularMaterialModule,
-                RouterTestingModule,
+                RouterModule.forRoot([]),
             ],
             providers: [
                 //TODO: reference required providers
