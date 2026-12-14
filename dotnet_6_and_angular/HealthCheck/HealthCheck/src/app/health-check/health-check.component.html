@@ -2,28 +2,33 @@
 
 <p>Here are the results of the health check:</p>
 
-<p *ngIf="!(result | async)"><em>Loading....</em></p>
+@if (!(result | async)) {
+  <p><em>Loading....</em></p>
+}
 
-<table
-  class="table table-striped"
-  aria-labelledby="tableLabel"
-  *ngIf="result | async as res"
->
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Response Time</th>
-      <th>Status</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let check of res.checks">
-      <td>{{ check.name }}</td>
-      <td>{{ check.responseTime }}</td>
-      <td class="status {{ check.status }}">{{ check.status }}</td>
-      <td>{{ check.description }}</td>
-    </tr>
-  </tbody>
-</table>
+@if (result | async; as res) {
+  <table
+    class="table table-striped"
+    aria-labelledby="tableLabel"
+    >
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Response Time</th>
+        <th>Status</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (check of res.checks; track check) {
+        <tr>
+          <td>{{ check.name }}</td>
+          <td>{{ check.responseTime }}</td>
+          <td class="status {{ check.status }}">{{ check.status }}</td>
+          <td>{{ check.description }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
 <button (click)="onRefresh()">Refresh</button>
