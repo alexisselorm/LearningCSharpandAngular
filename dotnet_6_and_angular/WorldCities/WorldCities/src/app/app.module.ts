@@ -1,4 +1,4 @@
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { NgModule, isDevMode } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
@@ -47,7 +47,7 @@ import { InMemoryCache } from '@apollo/client/core';
     ConnectionServiceModule,
   ],
   providers: [
-    provideHttpClient(withInterceptors([AuthInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([AuthInterceptor])),
     provideAnimationsAsync(),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),

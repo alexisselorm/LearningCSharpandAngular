@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
@@ -11,6 +11,7 @@ import { CountryService } from './country.service';
   standalone: false,
   selector: 'app-countries',
   templateUrl: './countries.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./countries.component.scss'],
 })
 export class CountriesComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   AbstractControl,
   AsyncValidatorFn,
@@ -19,6 +19,7 @@ import { CountryService } from '../countries/country.service';
   standalone: false,
   selector: 'app-country-edit',
   templateUrl: './country-edit.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./country-edit.component.scss'],
 })
 export class CountryEditComponent extends BaseFormComponent implements OnInit {

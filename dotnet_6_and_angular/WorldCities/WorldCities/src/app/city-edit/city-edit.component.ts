@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   AbstractControl,
   AsyncValidatorFn,
@@ -20,6 +20,7 @@ import { CityService } from '../cities/city.service';
   standalone: false,
   selector: 'app-city-edit',
   templateUrl: './city-edit.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./city-edit.component.scss'],
 })
 export class CityEditComponent extends BaseFormComponent implements OnInit {
