@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterModule } from '@angular/router';
 
 import { PrivateComponent } from './private.component';
+import { AuthService } from '../../services/auth.service';
 
 describe('PrivateComponent', () => {
   let component: PrivateComponent;
@@ -8,7 +10,11 @@ describe('PrivateComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PrivateComponent ]
+      imports: [ RouterModule.forRoot([]) ],
+      declarations: [ PrivateComponent ],
+      providers: [
+        { provide: AuthService, useValue: { userProfile: { name: 'Test User' }, getProfile: vi.fn() } satisfies Partial<AuthService> }
+      ]
     })
     .compileComponents();
 
@@ -19,5 +25,6 @@ describe('PrivateComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    expect(component.profile).toEqual({ name: 'Test User' });
   });
 });
