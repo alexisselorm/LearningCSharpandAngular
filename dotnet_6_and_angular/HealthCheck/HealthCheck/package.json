@@ -24,7 +24,6 @@
     "@angular/service-worker": "^22.3.3",
     "@microsoft/signalr": "^8.0.7",
     "angular-connection-service": "^13.0.1",
-    "jest-editor-support": "*",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
