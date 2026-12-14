@@ -1,11 +1,32 @@
 import { TestBed } from '@angular/core/testing';
+import { RouterModule } from '@angular/router';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { of } from 'rxjs';
+import { ConnectionService } from 'angular-connection-service';
+
 import { AppComponent } from './app.component';
+import { NavMenuComponent } from './nav-menu/nav-menu.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [
+        RouterModule.forRoot([]),
+        MatToolbarModule,
+        MatButtonModule,
+        MatIconModule
+      ],
       declarations: [
-        AppComponent
+        AppComponent,
+        NavMenuComponent
+      ],
+      providers: [
+        {
+          provide: ConnectionService,
+          useValue: { monitor: () => of({ hasNetworkConnection: true, hasInternetAccess: true }) } satisfies Partial<ConnectionService>
+        }
       ],
     }).compileComponents();
   });
@@ -22,10 +43,10 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('HealthCheck');
   });
 
-  it('should render title', () => {
+  it('should not show the offline warning when online', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('HealthCheck app is running!');
+    expect(compiled.querySelector('.alert-warning')).toBeNull();
   });
 });
