@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { of } from 'rxjs';
 import { Post } from '../models/post.model';
 
 @Injectable({
@@ -10,6 +11,9 @@ export class AddPostService {
 
   addPost(post: Post) {
     const user = JSON.parse(localStorage.getItem('currentUser') as string);
+    if (!user) {
+      return of({ status: 'error' });
+    }
 
     return this.http.post('/api/post/createPost', {
       title: post.getTitle(),
@@ -21,6 +25,9 @@ export class AddPostService {
   updatePost(post: Post) {
     console.log(post);
     const user = JSON.parse(localStorage.getItem('currentUser') as string);
+    if (!user) {
+      return of({ status: 'error' });
+    }
     return this.http.put('/api/post/updatePost', {
       id: post.getId(),
       title: post.getTitle(),
