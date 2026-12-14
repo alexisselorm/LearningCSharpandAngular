@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ReqresService } from '../../services/reqres.service';
@@ -8,6 +8,7 @@ import { User } from '../../user';
   standalone: false,
   selector: 'app-user-add',
   templateUrl: './user-add.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-add.component.css'],
 })
 export class UserAddComponent {

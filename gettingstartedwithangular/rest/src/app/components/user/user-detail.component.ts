@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ReqresService } from 'src/app/services/reqres.service';
 import { User } from 'src/app/user';
@@ -7,6 +7,7 @@ import { User } from 'src/app/user';
   standalone: false,
   selector: 'app-user-detail',
   templateUrl: './user-detail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user-detail.component.css'],
 })
 export class UserDetailComponent {
